@@ -1,0 +1,97 @@
+version: v0.4
+
+project:
+  name: Conditional expectation, finite partitions and complete sufficiency
+  authors: [Scott R. Konzem]
+  responsible_maintainers: [Scott R. Konzem]
+  license: Apache-2.0
+  description: >-
+    An orthogonal projection on real L² fixing constants is conditional
+    expectation exactly when its squared prediction error on event indicators
+    is subadditive on disjoint events.
+    For a k-dimensional subspace V of L⁴ containing 1, the integral of X Y W
+    vanishes for all X and Y in V and W in its L² orthogonal complement
+    exactly when V consists of all functions of a statistic with k cells
+    of positive probability. Applied to the span of likelihood ratios with
+    respect to a dominating member of a family of laws, the same test
+    characterizes existence of a finite-valued complete sufficient statistic.
+
+classification:
+  arxiv: [math.PR, math.ST]
+
+sources:
+  - title: On a Multiplication Tensor Associated with a Probability Space
+    authors: [Scott R. Konzem]
+    type: paper
+    location: January 1, 2027 draft, Appendix B
+    relationship: adapts
+    note: >-
+      Proposition 1 is stated in operator form. The finite partition criterion
+      gives the number of cells. Lean weakens the domination hypothesis in
+      the complete sufficiency criterion. The manuscript has no public
+      identifier yet. No priority claim is made.
+  - title: Équations de structure pour des martingales vectorielles
+    authors: [Stéphane Attal, Michel Émery]
+    type: paper
+    location: Séminaire de probabilités 28 (1994), pp. 261, 268–269 and 274
+    relationship: adapts
+    note: >-
+      The argument by orthogonality of distinct evaluation vectors also
+      occurs in the proof of Proposition 1 for cubic tensors. See Theorem 2
+      for the probabilities and Corollary 3 for the random vector formulation.
+      https://www.numdam.org/item/SPS_1994__28__256_0/
+
+related_formalizations:
+  - id: Geometry of Information, earlier unpublished Lean proofs of the Appendix B criteria
+    relationship: adapts
+    note: >-
+      This standalone development adapts proofs from the same project.
+      It relates the operator and range formulations of Proposition 1
+      and gives formulas for the cell indicators and their probabilities.
+
+status:
+  scope: >-
+    Three Appendix B results on arbitrary probability spaces. The first
+    concerns an orthogonal projection fixing constants on real L².
+    The partition and complete sufficiency criteria concern finite-valued
+    statistics and finite-dimensional spaces contained in L⁴.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: GeometryOfInformation.ConditionalExpectation.event_indicator_criteria
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: GeometryOfInformation.Multiplication.finite_partition_criterion
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: GeometryOfInformation.Likelihood.finite_complete_sufficiency_criterion
+      file: Solution.lean
+      comparator_config: comparator.json
+
+fidelity:
+  divergences: >-
+    Appendix B assumes common null sets. Lean requires only absolute
+    continuity with respect to μ, retains μ in the family and states
+    square integrability of each ratio explicitly. The common conditional
+    probability of each event agrees with the reference version almost
+    surely under each law separately. The last equivalence in the complete
+    sufficiency theorem makes the cell count explicit.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents adapted the Lean proofs, formalized the orthogonal row
+        argument, prepared the statements and ran local checks with Lean
+        and Mathlib. A GPT-6 agent drafted this metadata.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Codex agents reviewed the correspondence with Appendix B. The sorry
+    count excludes the three deliberate placeholders in Challenge.lean.
+    Local offline checks compared all three theorem types and audited the
+    transitive axioms of the library and solution. No human review of this
+    snapshot or independent kernel verification is claimed.

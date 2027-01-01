@@ -1,0 +1,31 @@
+name: Lean proofs
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free runner disk space
+        run: |
+          df -h .
+          # Remove preinstalled SDKs unused by the Lean proof checks.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet \
+            /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+          df -h .
+      - uses: actions/checkout@v7
+      - name: Install pinned Lean
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan python3-yaml
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Download Mathlib build artifacts
+        run: |
+          lake exe cache get
+          lake exe cache clean!
+          df -h .
+      - name: Build the library, compare the three statements and audit proof dependencies
+        run: /usr/bin/python3 scripts/check_targets.py
+      - name: Report remaining disk space
+        if: always()
+        run: df -h .

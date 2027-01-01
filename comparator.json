@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GeometryOfInformation.ConditionalExpectation.event_indicator_criteria",
+    "GeometryOfInformation.Multiplication.finite_partition_criterion",
+    "GeometryOfInformation.Likelihood.finite_complete_sufficiency_criterion"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
